@@ -8,7 +8,7 @@ input:focus-visible,button:focus-visible{outline:3px solid #0D0E13;outline-offse
 <script>(()=>{
 const S='KsXwZ9ypdaHuZfaFB6wctw==',T=600000,CLE='pr-'+S.slice(0,8),$=i=>document.getElementById(i),oct=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),dec=new TextDecoder();
 const f=$('f'),dit=$('dit'),bt=$('ok');
-const ouvrir=async(k,nom)=>{const r=await fetch('d/'+nom+'.bin');if(!r.ok)throw Error('reseau');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12))};
+const ouvrir=async(k,nom)=>{const r=await fetch('d/'+nom+'.bin',nom==='a'?{cache:'no-cache'}:{});if(!r.ok)throw Error('reseau');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12))};
 const objet=(d,t)=>URL.createObjectURL(new Blob([d],{type:t}));
 async function entrer(brut){
   const k=await crypto.subtle.importKey('raw',brut,'AES-GCM',false,['decrypt']),A=JSON.parse(dec.decode(await ouvrir(k,'a')));
