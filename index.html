@@ -6,7 +6,7 @@ input{flex:1 1 260px;min-width:0;height:60px;border:0;border-radius:14px;padding
 input:focus-visible,button:focus-visible{outline:3px solid #0D0E13;outline-offset:3px}button:focus-visible{outline-color:#fff}button[disabled]{opacity:.7}#dit{min-height:26px;margin:16px 0 0;font-size:16px;font-weight:600}</style></head><body>
 <form id="f"><h1>Présentation</h1><p>Cette page est privée. Entrez le code que vous avez reçu pour l'ouvrir.</p><label for="code">Code</label><div class="l"><input id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button id="ok">Ouvrir</button></div><p id="dit" role="status"></p></form>
 <script>(()=>{
-const S='aEcp/7CxwcMt9DKddGSSEg==',T=600000,CLE='pr-'+S.slice(0,8),$=i=>document.getElementById(i),oct=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),dec=new TextDecoder();
+const S='j+ld3RznqexWmUWkXVXbvw==',T=600000,CLE='pr-'+S.slice(0,8),$=i=>document.getElementById(i),oct=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),dec=new TextDecoder();
 const f=$('f'),dit=$('dit'),bt=$('ok');
 const ouvrir=async(k,nom)=>{const r=await fetch('d/'+nom+'.bin');if(!r.ok)throw Error('reseau');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12))};
 const objet=(d,t)=>URL.createObjectURL(new Blob([d],{type:t}));
